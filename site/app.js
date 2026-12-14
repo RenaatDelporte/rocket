@@ -209,7 +209,7 @@ function pageWieZijnWij(){
     /* met foto: portret bovenaan naast de titel, het verhaal van Renaat in twee kolommen */
     ? '<header class="wrap page-head met-foto"><div class="kop"><span class="label">Wie zijn wij</span><h1>Mensen met een verhaal, voor jouw verhaal</h1>' +
         (W.intro ? '<p class="lede">' + W.intro + '</p>' : "") + '</div>' +
-        '<div class="rond"><img src="' + esc(asset(W.foto)) + '" alt="Renaat Delporte, oprichter van Rocket" width="640" height="640"></div></header>' +
+        '<div class="portret-kop"><img src="' + esc(asset(W.foto)) + '" alt="Renaat Delporte, oprichter van Rocket"></div></header>' +
       '<section class="wrap blok aanpak eerst" aria-labelledby="renaat-title">' + renaat + '</section>'
     : '<header class="wrap page-head"><span class="label">Wie zijn wij</span><h1>Mensen met een verhaal, voor jouw verhaal</h1>' +
         (W.intro ? '<p class="lede">' + W.intro + '</p>' : "") + '</header>' +
