@@ -166,15 +166,16 @@ function crumbs(list){ return { "@type": "BreadcrumbList", itemListElement: list
 }
 
 /* visie en contact */
+const FOTO_RENAAT = vm.runInContext('typeof WIE_ZIJN_WIJ !== "undefined" ? WIE_ZIJN_WIJ.foto : ""', ctx);
 for (const [key, fn, title, desc] of [
   ["visie", ctx.pageVisie, `Onze visie en aanpak – marketingpartner in ${D.REGIO} | Rocket`, `Rocket schuift aan naast je marketingverantwoordelijke om bij te sturen, te verbeteren en efficiënter te werken, met een team van experts. Actief in heel ${D.REGIO}.`],
   ["wie-zijn-wij", ctx.pageWieZijnWij, `Wie zijn wij – Renaat Delporte en een team van experts | Rocket`, `Rocket uit Lede: oprichter Renaat Delporte en een team van experts helpen bedrijven en organisaties in ${D.REGIO} met marketing en communicatie op maat.`],
   ["contact", ctx.pageContact, "Contact – Rocket", `Neem contact op met Rocket in Lede: bel +32 473 22 18 29 of mail renaat@wearerocket.be. We komen graag langs, overal in ${D.REGIO}.`]
 ]){
   write(`${key}/index.html`, shell({
-    mode: "static", P: "../", page: key, title, desc, canonical: `${SITE_URL}/${key}/`, ogType: "website", ogImage: abs("img/logo-rood.png"),
+    mode: "static", P: "../", page: key, title, desc, canonical: `${SITE_URL}/${key}/`, ogType: "website", ogImage: abs(key === "wie-zijn-wij" && FOTO_RENAAT ? FOTO_RENAAT : "img/logo-rood.png"),
     jsonld: [ORG, WEBSITE, { "@type": key === "contact" ? "ContactPage" : key === "wie-zijn-wij" ? "AboutPage" : "WebPage", url: `${SITE_URL}/${key}/`, name: title, isPartOf: { "@id": WEBSITE["@id"] }, about: { "@id": ORG["@id"] } },
-      ...(key === "wie-zijn-wij" ? [{ "@type": "Person", "@id": SITE_URL + "/#renaat", name: "Renaat Delporte", jobTitle: "Oprichter", worksFor: { "@id": ORG["@id"] }, url: `${SITE_URL}/wie-zijn-wij/`,
+      ...(key === "wie-zijn-wij" ? [{ "@type": "Person", "@id": SITE_URL + "/#renaat", name: "Renaat Delporte", jobTitle: "Oprichter", worksFor: { "@id": ORG["@id"] }, url: `${SITE_URL}/wie-zijn-wij/`, ...(FOTO_RENAAT ? { image: abs(FOTO_RENAAT) } : {}),
         knowsAbout: ["Marketing", "Bedrijfscommunicatie", "Accountmanagement", "Campagnes", "Video", "Webdesign"] }] : []),
       ...(key === "visie" && D.VRAGEN.length ? [{ "@type": "FAQPage", "@id": `${SITE_URL}/visie/#vragen`, url: `${SITE_URL}/visie/`, inLanguage: "nl-BE",
         mainEntity: D.VRAGEN.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []),

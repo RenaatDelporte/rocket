@@ -204,15 +204,16 @@ function gebiedHTML(){
 function pageWieZijnWij(){
   var W = typeof WIE_ZIJN_WIJ !== "undefined" ? WIE_ZIJN_WIJ : { intro: "", foto: "", renaat: [], team: [] };
   var bekroond = CASES.filter(function(c){ return prijzenVan(c).length; });
-  var foto = W.foto
-    ? '<div class="portret"><img src="' + esc(asset(W.foto)) + '" alt="Renaat Delporte, oprichter van Rocket" loading="lazy"></div>'
-    : '<div class="statement"><img src="' + asset(MARK_WHITE) + '" alt=""></div>';
-  return '<header class="wrap page-head"><span class="label">Wie zijn wij</span><h1>Mensen met een verhaal, voor jouw verhaal</h1>' +
-    (W.intro ? '<p class="lede">' + W.intro + '</p>' : "") + '</header>' +
-  '<section class="wrap visie" aria-labelledby="renaat-title">' +
-    '<div><span class="label rood">Oprichter</span><h2 id="renaat-title" class="h2">Renaat Delporte</h2>' + W.renaat.map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>' +
-    foto +
-  '</section>' +
+  var renaat = '<div><span class="label rood">Oprichter</span><h2 id="renaat-title" class="h2">Renaat Delporte</h2>' + (W.foto ? '</div><div>' : "") + W.renaat.map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>';
+  return (W.foto
+    /* met foto: portret bovenaan naast de titel, het verhaal van Renaat in twee kolommen */
+    ? '<header class="wrap page-head met-foto"><div class="kop"><span class="label">Wie zijn wij</span><h1>Mensen met een verhaal, voor jouw verhaal</h1>' +
+        (W.intro ? '<p class="lede">' + W.intro + '</p>' : "") + '</div>' +
+        '<div class="rond"><img src="' + esc(asset(W.foto)) + '" alt="Renaat Delporte, oprichter van Rocket" width="640" height="640"></div></header>' +
+      '<section class="wrap blok aanpak eerst" aria-labelledby="renaat-title">' + renaat + '</section>'
+    : '<header class="wrap page-head"><span class="label">Wie zijn wij</span><h1>Mensen met een verhaal, voor jouw verhaal</h1>' +
+        (W.intro ? '<p class="lede">' + W.intro + '</p>' : "") + '</header>' +
+      '<section class="wrap visie" aria-labelledby="renaat-title">' + renaat + '<div class="statement"><img src="' + asset(MARK_WHITE) + '" alt=""></div></section>') +
   '<section class="wrap blok aanpak" aria-labelledby="team-title">' +
     '<div><span class="label">Het team</span><h2 id="team-title">Een team van experts</h2></div>' +
     '<div>' + W.team.map(function(t){ return '<p>' + t + '</p>'; }).join("") + '</div>' +

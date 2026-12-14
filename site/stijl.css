@@ -305,3 +305,9 @@ a.sr-only:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:au
 .knoppen{display:flex;flex-wrap:wrap;gap:14px}
 .voetnoot{margin:24px 0 0;color:var(--muted);font-size:.95rem}
 @media (max-width:1100px){.nav-side{gap:28px}.nav-left{padding-right:36px}.nav-right{padding-left:36px}}
+.page-head.met-foto{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,96px);align-items:center}
+.page-head.met-foto .kop{display:grid;gap:14px;align-content:center}
+.page-head .rond{width:clamp(220px,26vw,340px);aspect-ratio:1/1;border-radius:50%;overflow:hidden}
+.page-head .rond img{width:100%;height:100%;object-fit:cover;display:block}
+.blok.eerst{padding-top:24px}
+@media (max-width:760px){.page-head.met-foto{grid-template-columns:minmax(0,1fr);row-gap:28px}.page-head .rond{width:200px;order:-1}}

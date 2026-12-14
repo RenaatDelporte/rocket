@@ -231,7 +231,7 @@ const DIENSTEN = [
    FOTO: pad naar een portret van Renaat (bv. "img/renaat.jpg"). Leeg = rood vlak met het Rocket-teken. */
 const WIE_ZIJN_WIJ = {
   intro: "Rocket is een marketing- en communicatiepartner uit Lede. Achter Rocket staan oprichter <b>Renaat Delporte</b> en een <b>team van experts</b>.",
-  foto: "",
+  foto: "img/renaat.png",
   renaat: ["Renaat Delporte richtte Rocket op om bedrijven en organisaties te helpen met <b>marketing en communicatie op maat</b>. Hij gaat langs, schuift aan naast de marketingverantwoordelijke en kijkt samen waar het beter en efficiënter kan.",
            "Daarvoor was hij <b>account manager bij communicatiebureau at-thetable</b>. Hij werkte er aan campagnes voor onder meer <b>VTM, LU, Overkop en ¡HOLA! Mediterráneo</b>. Campagnes waaraan hij meewerkte, wonnen <b>twee zilveren Clio Entertainment Awards</b> en <b>twee bronzen Creative Belgium Awards</b>.",
            "Vandaag helpt Renaat met Rocket <b>lokale organisaties en ondernemers</b> met bedrijfscommunicatie op maat. Samen met het <b>team van experts</b> gaat hij langs bij lokale bedrijven en neemt hij <b>al hun marketingcommunicatie</b> mee onder handen: van advies en strategie tot video, websites, drukwerk, fotografie en sociale media."],
